@@ -244,6 +244,6 @@ Deliberately not extracted:
 
 ## License & Trademarks
 
-Licensed under the [MIT License](LICENSE). The license does not cover our names or logos — Rockets Are Nostalgic™ is a trademark of Rockets Are Nostalgic (see [TRADEMARKS.md](https://github.com/RocketsAreNostalgic/.github/blob/main/TRADEMARKS.md)).
+Licensed under the [MIT License](LICENSE). The license does not cover our names or logos — Rockets Are Nostalgic™ is a trademark of Rockets Are Nostalgic.
 
 WordPress and `@wordpress/ui` are trademarks or projects of the WordPress Foundation and its contributors; Rockets Are Nostalgic is independent and is not affiliated with or endorsed by them.
