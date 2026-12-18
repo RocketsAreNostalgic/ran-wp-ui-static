@@ -1,0 +1,59 @@
+{
+	"name": "@rocketsarenostalgic/wp-ui-static",
+	"version": "0.1.0",
+	"description": "Extract static, unmounted CSS and class manifests from @wordpress/ui for server-rendered WordPress plugins.",
+	"license": "MIT",
+	"type": "module",
+	"author": {
+		"name": "Rockets Are Nostalgic",
+		"url": "https://github.com/RocketsAreNostalgic"
+	},
+	"homepage": "https://github.com/RocketsAreNostalgic/ran-wp-ui-static",
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/RocketsAreNostalgic/ran-wp-ui-static.git"
+	},
+	"bugs": {
+		"url": "https://github.com/RocketsAreNostalgic/ran-wp-ui-static/issues"
+	},
+	"keywords": [
+		"wordpress",
+		"wordpress-ui",
+		"wp-ui",
+		"gutenberg",
+		"css",
+		"static",
+		"server-rendered",
+		"htmx"
+	],
+	"publishConfig": {
+		"access": "public"
+	},
+	"engines": {
+		"node": ">=22.0.0"
+	},
+	"packageManager": "pnpm@11.7.0",
+	"files": [
+		"cli.mjs",
+		"extract.mjs",
+		"README.md",
+		"LICENSE"
+	],
+	"bin": {
+		"wp-ui-static": "./cli.mjs"
+	},
+	"exports": {
+		".": "./extract.mjs"
+	},
+	"scripts": {
+		"test": "node --test 'test/*.test.mjs'",
+		"test:consumer": "node test/packed-consumer.mjs",
+		"check": "pnpm test"
+	},
+	"peerDependencies": {
+		"@wordpress/ui": "0.26.0"
+	},
+	"devDependencies": {
+		"@wordpress/ui": "0.26.0"
+	}
+}
