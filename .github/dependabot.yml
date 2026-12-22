@@ -1,0 +1,40 @@
+# RAN package updates. The master copy and the rules are in
+# https://github.com/RocketsAreNostalgic/.github/blob/main/docs/quality/PACKAGE_UPDATES.md
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: monthly
+    commit-message:
+      prefix: build(deps)
+    ignore:
+      # A person chooses major updates. This doesn't hold back security fixes.
+      - dependency-name: '*'
+        update-types: ['version-update:semver-major']
+      # The plugins that use this package need the same version. Update them together.
+      - dependency-name: '@wordpress/ui'
+        update-types: ['version-update:semver-major', 'version-update:semver-minor', 'version-update:semver-patch']
+    groups:
+      npm:
+        applies-to: version-updates
+        patterns: ['*']
+      npm-security:
+        applies-to: security-updates
+        patterns: ['*']
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    commit-message:
+      prefix: build(deps)
+    ignore:
+      # The shared workflow pins are updated separately.
+      - dependency-name: 'RocketsAreNostalgic/*'
+      - dependency-name: '*'
+        update-types: ['version-update:semver-major']
+    groups:
+      actions:
+        applies-to: version-updates
+        patterns: ['*']
