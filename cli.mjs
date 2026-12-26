@@ -12,6 +12,7 @@ const { values: cli } = parseArgs({
 		ui: { type: 'string', default: 'node_modules/@wordpress/ui' },
 		prefix: { type: 'string', default: 'wp-ui' },
 		out: { type: 'string', default: 'wp-ui-static.css' },
+		only: { type: 'string' },
 		check: { type: 'boolean', default: false },
 	},
 });
@@ -20,7 +21,8 @@ const uiRoot = cli.ui;
 const prefix = cli.prefix;
 const out = cli.out;
 const manifestOut = out.replace(/\.css$/, '.json');
-const { css, manifest } = await extract({ uiRoot, prefix });
+const only = cli.only?.split(',').map((name) => name.trim());
+const { css, manifest } = await extract({ uiRoot, prefix, only });
 const json = `${JSON.stringify(manifest, null, '\t')}\n`;
 
 if (cli.check) {

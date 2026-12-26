@@ -121,6 +121,56 @@ test('Card, Notice, Link, Button, and ValidityIndicator match mounted @wordpress
 	assert.ok(!Object.keys(manifest.components).includes('spinner'));
 });
 
+test('only limits the output to the named components, in the usual order', async () => {
+	const card = await extract({
+		uiRoot,
+		prefix: 'demo-wp-ui',
+		only: ['card', 'box-sizing'],
+	});
+	assert.deepEqual(Object.keys(card.manifest.components), [
+		'box-sizing',
+		'card',
+	]);
+	assert.deepEqual(
+		card.manifest.components.card,
+		manifest.components.card
+	);
+	assert.ok(css.startsWith(card.css), 'the pieces match the full output');
+	assert.doesNotMatch(card.css, /demo-wp-ui-(?!card|box-sizing)/);
+
+	const every = Object.keys(manifest.components);
+	const all = await extract({ uiRoot, prefix: 'demo-wp-ui', only: every });
+	assert.equal(all.css, css);
+
+	for (const only of [['card', 'dialog'], [''], []]) {
+		await assert.rejects(
+			extract({ uiRoot, prefix: 'demo-wp-ui', only }),
+			/Unknown or missing component/
+		);
+	}
+});
+
+test('CLI --only writes and checks the named components', () => {
+	const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'wp-ui-static-only-'));
+	try {
+		const outCss = path.join(tmpDir, 'out.css');
+		const args = ['cli.mjs', '--only', 'box-sizing, card', '--out', outCss];
+		execFileSync(process.execPath, args);
+		assert.match(fs.readFileSync(outCss, 'utf8'), /\.wp-ui-card\{/);
+		assert.doesNotMatch(fs.readFileSync(outCss, 'utf8'), /wp-ui-button/);
+		execFileSync(process.execPath, [...args, '--check']);
+		assert.throws(() =>
+			execFileSync(
+				process.execPath,
+				['cli.mjs', '--out', outCss, '--check'],
+				{ stdio: 'pipe' }
+			)
+		);
+	} finally {
+		fs.rmSync(tmpDir, { recursive: true, force: true });
+	}
+});
+
 test('CLI writes CSS + JSON manifest, passes --check, and rejects drift and unknown flags', () => {
 	const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'wp-ui-static-test-'));
 	try {

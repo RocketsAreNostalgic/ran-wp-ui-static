@@ -48,6 +48,20 @@ const { css, manifest } = await extract({
 });
 ```
 
+To ship only what a page uses, name the components. A small plugin that only
+needs the Card frame gets under 2 KB instead of about 28 KB:
+
+```bash
+pnpm exec wp-ui-static --prefix my-wp-ui --only box-sizing,card --out dist/wp-ui-static.css
+```
+
+`--only` takes the names under `components` in the manifest, and the API takes
+the same names as an array. It extracts exactly those, so include the shared
+pieces that a component's markup uses: `box-sizing` for the Card, and `text` too
+if you use the Card title's styles. The output keeps the usual order, whichever
+order you list them in, and an unknown name fails. With `--check`, name the same
+components.
+
 `--ui` sets the package directory (default `node_modules/@wordpress/ui`).
 `--prefix` sets the class namespace. A third-party plugin should use its own
 prefix; `wp-ui` is the namespace an upstream release would use.
