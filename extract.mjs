@@ -201,11 +201,17 @@ function rename(component, prefix, part, found) {
 /**
  * Extracts the static stylesheet and its class manifest.
  *
- * @param {{uiRoot: string, prefix: string}} options uiRoot is the installed `@wordpress/ui` package directory.
+ * @param {{uiRoot: string, prefix: string, only?: string[]}} options uiRoot is the installed `@wordpress/ui` package directory; only names the components to extract, all of them by default.
  * @return {Promise<{css: string, manifest: object}>} Generated output.
  */
-export async function extract({ uiRoot, prefix }) {
+export async function extract({ uiRoot, prefix, only }) {
 	ensure(/^[a-z][a-z0-9-]*$/.test(prefix), `Invalid prefix: ${prefix}`);
+	const names = components.map(({ name }) => name);
+	const unknown = (only ?? []).filter((name) => !names.includes(name));
+	ensure(
+		!unknown.length && only?.length !== 0,
+		`Unknown or missing component: ${unknown.join(', ') || '(none)'}. Choose from ${names.join(', ')}`
+	);
 	const { version } = JSON.parse(
 		await readFile(`${uiRoot}/package.json`, 'utf8')
 	);
@@ -216,6 +222,9 @@ export async function extract({ uiRoot, prefix }) {
 		components: {},
 	};
 	for (const component of components) {
+		if (only && !only.includes(component.name)) {
+			continue;
+		}
 		const source = await readFile(
 			`${uiRoot}/build-module/${component.file}`,
 			'utf8'
